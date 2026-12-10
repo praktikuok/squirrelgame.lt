@@ -1,0 +1,63 @@
+---
+layout: default
+title: "Žaisti"
+permalink: /play/
+hide_discount_modal: true
+---
+
+<section class="bg-dark-green-gradient px-4 py-10 sm:py-16 lg:py-20" aria-labelledby="play-title">
+  <div class="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+    <div class="text-center text-white">
+      <img src="{{ '/assets/img/squirrel-game-logo-250.png' | relative_url }}" alt="Squirrel Game"
+        width="250" height="250" class="mx-auto mb-4 h-auto w-28 sm:w-40">
+      <h1 id="play-title" class="mb-4 text-4xl font-bold text-white sm:text-5xl">Squirrel Game atsinaujina</h1>
+      <p class="mx-auto max-w-lg text-lg">
+        <span id="play-launch-announcement">Nauja žaidimo versija startuos
+          <time id="play-launch" datetime="2027-02-28T00:00:00+02:00" class="font-semibold">2027 m. vasario 28 d.</time>
+        </span>
+        <span id="play-launch-passed" hidden>Numatyta starto data jau atėjo.</span>
+        Čia galėsi žaisti ir rasi visas žaidimo instrukcijas.
+      </p>
+
+      <div id="play-countdown" class="mx-auto mt-6 max-w-md" role="timer"
+        aria-label="Laikas iki žaidimo starto" hidden>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="days" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Dienos</span>
+          </div>
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="hours" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Valandos</span>
+          </div>
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="minutes" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Minutės</span>
+          </div>
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="seconds" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Sekundės</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="general-card mx-auto w-full max-w-md sm:p-8" aria-labelledby="play-waitlist-title">
+      <h2 id="play-waitlist-title" class="mb-2 text-2xl font-bold text-primary">Prisijunk prie laukiančiųjų sąrašo</h2>
+      <p class="mb-6 text-gray-700">Įvesk el. pašto adresą ir pranešime, kai galėsi pradėti žaisti.</p>
+
+      <form id="play-waitlist-form">
+        <label for="play-email" class="mb-2 block font-semibold text-primary">El. pašto adresas</label>
+        <input id="play-email" type="email" placeholder="vardas@pastas.lt" autocomplete="email" required
+          class="mb-4 w-full rounded-xl border border-primary px-4 py-3 text-base">
+        <button type="submit" class="select-button button-primary w-full disabled:opacity-60" disabled>
+          Prisijungti prie sąrašo
+        </button>
+      </form>
+      <p id="play-waitlist-status" class="font-medium text-primary" role="status"></p>
+      <noscript><p class="mt-4 text-gray-700">Norint prisijungti prie sąrašo, naršyklėje reikia įjungti „JavaScript“.</p></noscript>
+    </section>
+  </div>
+</section>
+
+<script defer src="{{ '/assets/js/play.js' | relative_url }}"></script>

@@ -1,0 +1,72 @@
+@page {
+  size: A5 portrait;
+  margin: 8mm;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html,
+body,
+.voucher-wrapper {
+  height: auto;
+  background: white;
+}
+
+.voucher-wrapper {
+  display: block;
+  padding: 0;
+  overflow: visible;
+}
+
+.voucher-container {
+  max-width: none;
+  box-shadow: none;
+  break-inside: avoid;
+}
+
+.voucher-header,
+.voucher-body,
+.voucher-footer {
+  padding: 1.25rem;
+}
+
+.logo-container {
+  margin-bottom: 0.75rem;
+}
+
+.logo {
+  width: 144px;
+  height: 144px;
+}
+
+.voucher-title {
+  font-size: 2rem;
+}
+
+.info-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.info-card,
+.code-section {
+  padding: 1rem;
+}
+
+.code-section {
+  margin-top: 0;
+}
+
+.code-value {
+  max-width: 100%;
+  font-size: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.footer-content {
+  gap: 0.5rem;
+}

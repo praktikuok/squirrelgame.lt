@@ -264,18 +264,7 @@ body,
   transform: rotate(20deg);
 }
 
-@media print {
-  .voucher-wrapper {
-    padding: 0;
-  }
-
-  .voucher-container {
-    box-shadow: none;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
 
   /* Full width on phone */
   .voucher-wrapper {

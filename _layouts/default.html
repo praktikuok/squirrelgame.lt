@@ -20,7 +20,7 @@
 
   {% include footer.html %}
   {% include cookies_banner.html %}
-  {% include discount_modal.html id="discount" %}
+{% unless page.hide_discount_modal %}  {% include discount_modal.html id="discount" %}{% endunless %}
 
   <!-- Firebase SDK (compat keeps your current non-module setup working) -->
   <script defer src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   {% if page.stylesheets %}
   <link rel="stylesheet" href="{{ '/assets/css/coupon-' | append: page.stylesheets | append: '.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/coupon-print.css' | relative_url }}" media="print">
   {% endif %}
 </head>
 

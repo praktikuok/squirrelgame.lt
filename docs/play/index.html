@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="lt">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Žaisti – SquirrelGame.lt</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico">
+  <script src="/assets/js/tailwind-3-4-17.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+
+<body id="main-body" class="bg-light text-gray-800">
+  <header class="site-header bg-primary text-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4 w-full relative">
+    <div class="flex-1 flex justify-start">
+      <a href="/" class="site-logo flex items-center justify-center">
+        <img src="/assets/img/squirrel-game-logo-text.svg" alt="Squirrel Game logotipas">
+      </a>
+    </div>
+    <button id="nav-toggle" type="button" class="nav-toggle md:hidden" aria-controls="site-nav" aria-expanded="false"
+      aria-label="Atidaryti meniu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Pagrindinis meniu">
+      <ul class="flex flex-col md:flex-row gap-4 md:gap-6 text-sm font-medium">
+        <li><a href="/play/" class="text-secondary font-semibold hover:text-white transition" aria-current="page">Žaisti</a></li>
+        <li><a href="/#apie" class="hover:text-secondary transition">Apie žaidimą</a></li>
+        <li><a href="/#kainos" class="hover:text-secondary transition">Kainos</a></li>
+        <li><a href="/#atsiliepimai" class="hover:text-secondary transition">Atsiliepimai</a></li>
+        <li><a href="/#duk" class="hover:text-secondary transition">DUK</a></li>
+        <li><a href="/#kontaktai" class="hover:text-secondary transition">Kontaktai</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <main class="w-full">
+    <section class="bg-dark-green-gradient px-4 py-10 sm:py-16 lg:py-20" aria-labelledby="play-title">
+  <div class="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+    <div class="text-center text-white">
+      <img src="/assets/img/squirrel-game-logo-250.png" alt="Squirrel Game"
+        width="250" height="250" class="mx-auto mb-4 h-auto w-28 sm:w-40">
+      <h1 id="play-title" class="mb-4 text-4xl font-bold text-white sm:text-5xl">Squirrel Game atsinaujina</h1>
+      <p class="mx-auto max-w-lg text-lg">
+        <span id="play-launch-announcement">Nauja žaidimo versija startuos
+          <time id="play-launch" datetime="2027-02-28T00:00:00+02:00" class="font-semibold">2027 m. vasario 28 d.</time>
+        </span>
+        <span id="play-launch-passed" hidden>Numatyta starto data jau atėjo.</span>
+        Čia galėsi žaisti ir rasi visas žaidimo instrukcijas.
+      </p>
+
+      <div id="play-countdown" class="mx-auto mt-6 max-w-md" role="timer"
+        aria-label="Laikas iki žaidimo starto" hidden>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="days" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Dienos</span>
+          </div>
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="hours" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Valandos</span>
+          </div>
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="minutes" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Minutės</span>
+          </div>
+          <div class="rounded-xl bg-neutral px-1 py-3 text-primary">
+            <span data-countdown-unit="seconds" class="block text-2xl font-bold tabular-nums sm:text-3xl"></span>
+            <span class="text-xs sm:text-sm">Sekundės</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="general-card mx-auto w-full max-w-md sm:p-8" aria-labelledby="play-waitlist-title">
+      <h2 id="play-waitlist-title" class="mb-2 text-2xl font-bold text-primary">Prisijunk prie laukiančiųjų sąrašo</h2>
+      <p class="mb-6 text-gray-700">Įvesk el. pašto adresą ir pranešime, kai galėsi pradėti žaisti.</p>
+
+      <form id="play-waitlist-form">
+        <label for="play-email" class="mb-2 block font-semibold text-primary">El. pašto adresas</label>
+        <input id="play-email" type="email" placeholder="vardas@pastas.lt" autocomplete="email" required
+          class="mb-4 w-full rounded-xl border border-primary px-4 py-3 text-base">
+        <button type="submit" class="select-button button-primary w-full disabled:opacity-60" disabled>
+          Prisijungti prie sąrašo
+        </button>
+      </form>
+      <p id="play-waitlist-status" class="font-medium text-primary" role="status"></p>
+      <noscript><p class="mt-4 text-gray-700">Norint prisijungti prie sąrašo, naršyklėje reikia įjungti „JavaScript“.</p></noscript>
+    </section>
+  </div>
+</section>
+
+<script defer src="/assets/js/play.js"></script>
+
+  </main>
+
+  <footer class="bg-primary text-white py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+        <h4 class="font-bold text-xl mb-4">Squirrel Game</h4>
+        <p class="text-sm opacity-90">Galvosūkių žaidimas lauke, kuris paverčia tavo komandą tikrais miesto
+          tyrinėtojais.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-xl mb-4">Dokumentai</h4>
+        <ul class="space-y-2 text-sm opacity-90">
+          <li>
+            <a href="/" class="hover:opacity-100 transition-opacity footer-link" id="footer-home-link">
+              Pagrindinis
+            </a>
+          </li>
+          <li>
+            <a href="/game-rules.html" class="hover:opacity-100 transition-opacity footer-link" id="game-rules-link">
+              Kaip dalyvauti?
+            </a>
+          </li>
+          <li>
+            <a href="/cookies.html" class="hover:opacity-100 transition-opacity footer-link" id="cookies-policy-link">
+              Slapukų politika
+            </a>
+          </li>
+          <li>
+            <a href="/terms.html" class="hover:opacity-100 transition-opacity footer-link" id="terms-conditions-link">
+              Taisyklės ir sąlygos
+            </a>
+          </li>
+        </ul>
+
+      </div>
+      <div>
+        <h4 class="font-bold text-xl mb-4">Pramogos</h4>
+        <ul class="space-y-2 text-sm opacity-90">
+          <li>
+            <a href="/events/hike.html" class="hover:opacity-100 transition-opacity footer-link" id="hikes-link">
+               Žygiai
+            </a>
+          </li>
+        </ul>
+
+      </div>
+      <div>
+        <h4 class="font-bold text-xl mb-4">Kur vyksta?</h4>
+        <p class="text-sm opacity-90 mb-2">Žaidimas vyksta Vilniuje.</p>
+        <p class="text-sm opacity-75">Netrukus planuojame plėstis į kitus Lietuvos miestus – sek naujienas!</p>
+      </div>
+    </div>
+    <div class="border-t border-white border-opacity-20 pt-8 text-center">
+      <p class="text-sm opacity-75">&copy; <span id="current-year"></span> SquirrelGame.lt. Visos teisės saugomos.
+      </p>
+    </div>
+  </div>
+</footer>
+  <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-primary text-white p-4 shadow-lg z-50">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <p class="text-sm">Šis tinklalapis naudoja slapukus, kad užtikrintų geriausią patirtį. Tęsdamas naršymą, sutinki
+      su slapukų naudojimu.</p>
+    <div class="flex gap-3">
+      <a href="/cookies" id="cookies-info-link"
+        class="bg-transparent border-2 border-white hover:bg-white hover:text-primary px-6 py-2 rounded-lg font-semibold transition">Daugiau
+        informacijos</a>
+      <button id="accept-cookies"
+        class="bg-accent hover:bg-opacity-90 text-white px-6 py-2 rounded-lg font-semibold transition">Sutinku</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Firebase SDK (compat keeps your current non-module setup working) -->
+  <script defer src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore-compat.js"></script>
+
+  <script defer src="/assets/js/firebase-config.js"></script>
+  <script defer src="/assets/js/config.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1500544594819333');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1500544594819333&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+</body>
+
+</html>
